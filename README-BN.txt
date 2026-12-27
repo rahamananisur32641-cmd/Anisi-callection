@@ -1,63 +1,28 @@
-ANISI CALLECTION — FINAL WEBSITE PACKAGE
-========================================
+ANISI CALLECTION - GOOGLE SEARCH SETUP PACK
 
-এই প্যাকেজে আছে:
-- Responsive storefront (mobile + desktop)
-- English default + Bengali language toggle
-- Emerald, Midnight, Royal, Sand, Minimal — ৫টি theme
-- Books, Clothing, Foods category এবং nested subcategory schema
-- Product listing, search, sorting, featured products, cart, wishlist
-- Product details, unit, variants data support
-- WhatsApp checkout + Supabase order record
-- Admin authentication with Supabase Auth
-- Admin dashboard, product/category/order/offer/settings management
-- Store settings, delivery PIN list, COD setting fields
-- Book manuscript editor (Markdown export)
-- Database schema and RLS/storage setup
-- Round SVG brand logo
+এই প্যাকের ফাইলগুলো বর্তমান GitHub Pages repository-র ROOT directory-তে রাখুন:
+- googleb83a4911d1493f8d.html  (ফাইলের নাম/ভেতরের লেখা পরিবর্তন করবেন না)
+- robots.txt
+- sitemap.xml
 
-SETUP — একদম ধাপে ধাপে
-----------------------
-1. ZIP Extract করো।
-2. Supabase Dashboard → SQL Editor → New query।
-3. supabase/schema.sql-এর সম্পূর্ণ SQL paste করে Run করো।
-4. Supabase → Authentication → Users থেকে Admin user তৈরি করো।
-5. তৈরি হওয়া user-এর UUID কপি করো।
-6. SQL Editor-এ চালাও:
-   insert into public.admins(user_id,display_name)
-   values ('YOUR-UUID-HERE','Anisur Rahmani');
-7. js/config.js-এ Supabase Project URL এবং Publishable key বসানো আছে।
-   Browser-এ শুধু Publishable/anon key ব্যবহার করবে।
-   service_role / Secret key কখনো frontend-এ বসাবে না।
-8. index.html-সহ পুরো folder Vercel-এ deploy করো (GitHub import অথবা CLI)।
-9. Deploy URL Supabase Authentication → URL Configuration → Site URL / Redirect URLs-এ যোগ করো।
+SEO-HEAD-SNIPPET.html ফাইলটি সরাসরি upload করবেন না। এর ভেতরের snippet বর্তমান live site's index.html ফাইলের <head> অংশে বসাতে হবে। আগের title/description থাকলে সেগুলো replace করুন; duplicate করবেন না। বর্তমান index.html সম্পূর্ণ replace করবেন না, কারণ ZIP-এর পুরনো index.html-এ live site-এর পরের PDF Library section নাও থাকতে পারে।
 
-ADMIN
------
-Website-এর Admin button → Supabase Auth email/password দিয়ে sign in।
-তারপর Admin UUID public.admins টেবিলে থাকা আবশ্যক।
+DEPLOY STEPS
+1. GitHub repository খুলুন: https://github.com/rahamananisur32641-cmd/Anisi-callection (repository path/name ভুল হলে নিজের repository খুলুন)।
+2. Add file > Upload files দিয়ে verification HTML, robots.txt, sitemap.xml root-এ upload করুন। Root মানে index.html যে folder-এ আছে, সেই folder।
+3. বর্তমান index.html-এর <head>-এ SEO-HEAD-SNIPPET.html-এর snippet বসান; duplicate title/description এড়ান।
+4. Commit changes করুন এবং GitHub Pages deployment শেষ হওয়া পর্যন্ত অপেক্ষা করুন।
+5. Browser-এ এই URL খুলে দেখুন এবং নিশ্চিত করুন ফাইলটি raw verification text দেখায়:
+   https://rahamananisur32641-cmd.github.io/Anisi-callection/googleb83a4911d1493f8d.html
+6. Google Search Console: https://search.google.com/search-console
+   URL-prefix property হিসেবে ঠিক এই URL দিন:
+   https://rahamananisur32641-cmd.github.io/Anisi-callection/
+7. HTML file verification method নির্বাচন করে Verify চাপুন। Verification সফল না হওয়া পর্যন্ত ফাইলটি repository থেকে মুছবেন না।
+8. Search Console > Sitemaps-এ sitemap.xml submit করুন।
+9. URL Inspection-এ homepage URL দিন, Test Live URL করুন, তারপর Request Indexing চাপুন।
 
-PRODUCT IMAGE
-------------
-Product management-এ এখন Image URL field আছে। Product images bucket public।
-পরবর্তী উন্নতিতে Admin upload widget যুক্ত করে সরাসরি bucket-এ upload করো।
-
-BOOK PDF SECURITY
------------------
-book-files bucket private রাখা হয়েছে। PDF download public URL দিয়ে দেবে না।
-Production-এ Admin-only upload এবং server-validated signed URL flow ব্যবহার করো।
-বর্তমান UI-তে secure customer PDF entitlement/download workflow এখনো সম্পূর্ণ নয়।
-PDF permission যাচাই না করে book file public করো না।
-
-IMPORTANT PRODUCTION NOTES
---------------------------
-- WhatsApp message পাঠানো মানেই অর্ডার seller কর্তৃক confirmed নয়।
-- Payment gateway এখন নেই; WhatsApp order only, COD configuration schema-তে আছে।
-- Storefront-এর basic shopping flow কাজ করে; advanced features যেমন full variant matrix,
-  product multi-image upload UI, PDF entitlement, automatic PDF book export, delivery
-  PIN validation, invoice/tracking, review moderation UI, banner image uploader,
-  analytics এবং customer notification-এর জন্য অতিরিক্ত implementation লাগবে।
-- RLS policies schema-তে দেওয়া হয়েছে। Production launch-এর আগে নিজের ডেটা ও
-  business workflow অনুযায়ী security audit করো।
-- Supabase Publishable key browser-এ থাকা স্বাভাবিক; Secret key নয়।
-- WhatsApp নম্বর বর্তমানে 919883196018।
+IMPORTANT
+- Google indexing বা ranking-এর নির্দিষ্ট সময়/প্রথম পৃষ্ঠায় স্থান নিশ্চিত করে না। Sitemap জমা দিলেই index নিশ্চিত হয় না।
+- PDF বইয়ের প্রতিটি আলাদা PDF URL sitemap-এ যোগ করা হয়নি, কারণ public permanent PDF URL-গুলোর তালিকা যাচাই করা হয়নি।
+- Contact phone/address, product details এবং social profile সত্য তথ্য দিয়ে সাইটে দৃশ্যমানভাবে যোগ করুন। কল্পিত business তথ্য schema-তে যোগ করবেন না।
+- GitHub repository-তে পরিবর্তন commit করার অনুমতি না থাকায় এই প্যাক তৈরি করা হয়েছে; আমি আপনার GitHub account-এ নিজে commit/deploy করিনি।
