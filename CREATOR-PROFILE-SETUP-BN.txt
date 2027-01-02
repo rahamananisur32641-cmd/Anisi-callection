@@ -1,0 +1,21 @@
+ANISI CALLECTION — CREATOR PROFILE আপডেট
+=======================================
+
+নতুন creator.html public profile page যোগ করা হয়েছে। এখানে Creator-এর ছবি, নাম, headline, সংক্ষিপ্ত পরিচয়, পূর্ণ জীবনী, শিক্ষা/অভিজ্ঞতা, গ্যালারি, যোগাযোগ এবং সোশ্যাল লিংক দেখাবে।
+
+Admin Dashboard-এ নতুন “Creator Profile” বিভাগ যোগ হয়েছে। সেখান থেকে profile fields এবং education/social_links/gallery JSON সম্পাদনা করে Save করা যাবে।
+
+DEPLOY:
+1. ZIP Extract করে পুরো সাইটের ফাইল আগের সাইটের সঙ্গে deploy করুন।
+2. Supabase SQL Editor-এ supabase/schema.sql (যদি নতুন DB হয়), তারপর pdf-library-migration.sql এবং upgrade-2027.sql চালান। যদি schema এবং PDF migration আগেই চালানো থাকে, শুধু upgrade-2027.sql চালান।
+3. Admin Dashboard → Creator Profile খুলে তথ্য দিন এবং Save করুন।
+4. Public page: /creator.html
+
+JSON উদাহরণ:
+Education: [{"title":"Institution name","description":"Course or details","year":"2027"}]
+Social links: [{"label":"Facebook","url":"https://facebook.com/your-page"}]
+Gallery: ["https://example.com/photo1.jpg", {"url":"https://example.com/photo2.jpg"}]
+
+ছবি URL হিসেবে Supabase Storage public URL বা Google Drive থেকে সরাসরি প্রদর্শনযোগ্য image URL ব্যবহার করুন। সাধারণ Drive share page URL সব সময় image হিসেবে render নাও হতে পারে।
+
+নোট: কোড syntax এবং ZIP integrity পরীক্ষা করা হয়েছে। লাইভ Supabase/Drive/ব্রাউজার end-to-end পরীক্ষা এই প্যাকেজ তৈরির পরিবেশ থেকে সম্ভব হয়নি। Existing Drive Edge Function-এর action/API compatibility আগের সেটআপ অনুযায়ী আলাদাভাবে live test করতে হবে।
