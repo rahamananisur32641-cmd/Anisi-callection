@@ -3,6 +3,7 @@
   'use strict';
 
   const $ = (s) => document.querySelector(s);
+  const esc = (v) => String(v ?? '').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
   const sb = window.ANISI?.sb;
 
   let user = null;
@@ -145,6 +146,7 @@
           <button data-section="books">Books Store</button>
           <button data-section="creator">Book Creator</button>
           <button data-section="editor">Website Editor</button>
+          <button data-section="creatorProfile">Creator Profile</button>
 
           <button data-section="settings">
             Store settings
@@ -945,6 +947,34 @@
       }
 
       // STORE SETTINGS
+      if (section === 'creatorProfile') {
+        const { data, error } = await sb.from('creator_profile').select('*').eq('id',1).maybeSingle();
+        if (error) throw error;
+        const p = data || {};
+        c.innerHTML = `<h2>Creator Profile</h2><p class="muted">এই তথ্য public creator.html পেজে দেখা যাবে।</p>
+          <form id="creatorProfileForm" class="admin-form">
+          <label>নাম<input name="display_name" value="${esc(p.display_name||'Anisur Rahaman')}"></label>
+          <label>Headline<input name="headline" value="${esc(p.headline||'Creator of Anisi Callection')}"></label>
+          <label class="span2">সংক্ষিপ্ত পরিচয়<textarea name="short_bio">${esc(p.short_bio||'')}</textarea></label>
+          <label class="span2">সম্পূর্ণ জীবনী<textarea name="full_bio" rows="7">${esc(p.full_bio||'')}</textarea></label>
+          <label>প্রোফাইল ছবির URL<input name="photo_url" value="${esc(p.photo_url||'')}"></label>
+          <label>ইমেল<input name="email" value="${esc(p.email||'')}"></label>
+          <label>ফোন<input name="phone" value="${esc(p.phone||'')}"></label>
+          <label>ঠিকানা<input name="address" value="${esc(p.address||'')}"></label>
+          <label class="span2">শিক্ষার তথ্য (JSON)<textarea name="education" rows="5">${esc(JSON.stringify(p.education||[],null,2))}</textarea></label>
+          <label class="span2">সোশ্যাল লিংক (JSON)<textarea name="social_links" rows="5">${esc(JSON.stringify(p.social_links||[],null,2))}</textarea></label>
+          <label class="span2">গ্যালারি ছবির URL তালিকা (JSON)<textarea name="gallery" rows="5">${esc(JSON.stringify(p.gallery||[],null,2))}</textarea></label>
+          <button class="btn primary" type="submit">Save Creator Profile</button></form>`;
+        c.querySelector('#creatorProfileForm').onsubmit = async e => {
+          e.preventDefault(); const f = new FormData(e.currentTarget);
+          try {
+            const parse = key => JSON.parse(f.get(key)||'[]');
+            const row = {id:1,display_name:f.get('display_name'),headline:f.get('headline'),short_bio:f.get('short_bio'),full_bio:f.get('full_bio'),photo_url:f.get('photo_url'),email:f.get('email'),phone:f.get('phone'),address:f.get('address'),education:parse('education'),social_links:parse('social_links'),gallery:parse('gallery'),updated_at:new Date().toISOString()};
+            const r=await sb.from('creator_profile').upsert(row,{onConflict:'id'}); if(r.error) throw r.error; notice('Creator profile saved');
+          } catch(err) { notice('Save failed: '+err.message); }
+        };
+      }
+
       if (section === 'settings') {
 
         const { data: s, error } = await sb

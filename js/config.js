@@ -3,5 +3,7 @@ window.ANISI_CONFIG = {
   SUPABASE_URL: "https://mnsuhlpythykpjeayrvu.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_2h2-DAmKAVnYaJp7PqRZAw_Ty7zZ_JQ",
   WHATSAPP_NUMBER: "919883196018",
-  DEFAULT_LANGUAGE: "en"
+  DEFAULT_LANGUAGE: "en",
+  GOOGLE_DRIVE_FUNCTION: "https://mnsuhlpythykpjeayrvu.supabase.co/functions/v1/google-drive",
+  CREATOR_PROFILE_URL: "creator.html"
 };
